@@ -7,8 +7,12 @@
  *   - subtract  (subtração)     a - b
  *   - multiply  (multiplicação) a * b
  *   - divide    (divisão)       a / b (erro em divisão por zero)
+ *   - modulo    (resto)         a % b (erro em divisão por zero)
+ *   - power     (potência)      a elevado a b
+ *   - sqrt      (raiz quadrada) raiz quadrada de a
  *
  * Uso: node src/calculator.js <operação> <número1> <número2>
+ *      node src/calculator.js sqrt <número>
  * Exemplo: node src/calculator.js add 2 3  -> 5
  */
 
@@ -35,26 +39,56 @@ function division(a, b) {
   return a / b;
 }
 
+function modulo(a, b) {
+  if (b === 0) {
+    throw new Error('Erro: módulo por zero não é permitido.');
+  }
+  return a % b;
+}
+
+function power(base, exponent) {
+  if (base === 0 && exponent < 0) {
+    throw new Error('Erro: zero não pode ser elevado a um expoente negativo.');
+  }
+  const result = Math.pow(base, exponent);
+  if (Number.isNaN(result)) {
+    throw new Error('Erro: potência não definida para números reais.');
+  }
+  return result;
+}
+
+function squareRoot(n) {
+  if (n < 0) {
+    throw new Error('Erro: raiz quadrada de número negativo não é permitida.');
+  }
+  return Math.sqrt(n);
+}
+
 const operations = {
   add: addition,
   subtract: subtraction,
   multiply: multiplication,
   divide: division,
+  modulo,
+  power,
+  sqrt: squareRoot,
 };
 
 function main(args) {
   const [operation, rawA, rawB] = args;
 
-  if (args.length !== 3 || !operations[operation]) {
+  if (args.length !== (operation === 'sqrt' ? 2 : 3) || !operations[operation]) {
     console.error(
-      'Uso: node src/calculator.js <add|subtract|multiply|divide> <número1> <número2>'
+      'Uso: node src/calculator.js <add|subtract|multiply|divide|modulo|power> <número1> <número2>\n' +
+      '     node src/calculator.js sqrt <número>'
     );
     process.exit(1);
   }
 
   const a = Number(rawA);
-  const b = Number(rawB);
-  if (rawA.trim() === '' || rawB.trim() === '' || Number.isNaN(a) || Number.isNaN(b)) {
+  const b = operation === 'sqrt' ? undefined : Number(rawB);
+  if (rawA.trim() === '' || Number.isNaN(a) ||
+      (operation !== 'sqrt' && (rawB.trim() === '' || Number.isNaN(b)))) {
     console.error('Erro: os operandos devem ser números válidos.');
     process.exit(1);
   }
@@ -71,4 +105,4 @@ if (require.main === module) {
   main(process.argv.slice(2));
 }
 
-module.exports = { addition, subtraction, multiplication, division };
+module.exports = { addition, subtraction, multiplication, division, modulo, power, squareRoot };
