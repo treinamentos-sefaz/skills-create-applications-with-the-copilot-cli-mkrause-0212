@@ -1,6 +1,11 @@
 const path = require('path');
 const { spawnSync } = require('child_process');
-const { add, subtract, multiply, divide } = require('../calculator');
+const {
+  addition: add,
+  subtraction: subtract,
+  multiplication: multiply,
+  division: divide,
+} = require('../calculator');
 
 const CLI = path.join(__dirname, '..', 'calculator.js');
 const run = (...args) => spawnSync('node', [CLI, ...args], { encoding: 'utf8' });
