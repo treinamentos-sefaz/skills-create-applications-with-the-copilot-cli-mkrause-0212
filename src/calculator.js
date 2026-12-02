@@ -35,6 +35,27 @@ function division(a, b) {
   return a / b;
 }
 
+// Resto da divisão (lança erro se o divisor for zero)
+function modulo(a, b) {
+  if (b === 0) {
+    throw new Error('Erro: divisão por zero não é permitida.');
+  }
+  return a % b;
+}
+
+// Potência: base elevada a exponent
+function power(base, exponent) {
+  return base ** exponent;
+}
+
+// Raiz quadrada (lança erro para números negativos)
+function squareRoot(n) {
+  if (n < 0) {
+    throw new Error('Erro: raiz quadrada de número negativo não é permitida.');
+  }
+  return Math.sqrt(n);
+}
+
 const operations = {
   add: addition,
   subtract: subtraction,
@@ -71,4 +92,4 @@ if (require.main === module) {
   main(process.argv.slice(2));
 }
 
-module.exports = { addition, subtraction, multiplication, division };
+module.exports = { addition, subtraction, multiplication, division, modulo, power, squareRoot };

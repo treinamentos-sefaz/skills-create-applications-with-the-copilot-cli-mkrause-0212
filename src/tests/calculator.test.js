@@ -5,6 +5,9 @@ const {
   subtraction: subtract,
   multiplication: multiply,
   division: divide,
+  modulo,
+  power,
+  squareRoot,
 } = require('../calculator');
 
 const CLI = path.join(__dirname, '..', 'calculator.js');
@@ -47,6 +50,34 @@ describe('divide', () => {
   });
   test('0 / 0 lança erro', () => {
     expect(() => divide(0, 0)).toThrow('divisão por zero');
+  });
+});
+
+describe('modulo', () => {
+  test('10 % 3 = 1', () => expect(modulo(10, 3)).toBe(1));
+  test('divisão exata resulta em zero', () => expect(modulo(9, 3)).toBe(0));
+  test('dividendo menor que divisor', () => expect(modulo(2, 5)).toBe(2));
+  test('dividendo negativo mantém o sinal do dividendo', () => expect(modulo(-7, 3)).toBe(-1));
+  test('módulo por zero lança erro', () => {
+    expect(() => modulo(5, 0)).toThrow('divisão por zero');
+  });
+});
+
+describe('power', () => {
+  test('2 ^ 10 = 1024', () => expect(power(2, 10)).toBe(1024));
+  test('expoente zero = 1', () => expect(power(7, 0)).toBe(1));
+  test('expoente negativo', () => expect(power(2, -2)).toBe(0.25));
+  test('base negativa com expoente par', () => expect(power(-3, 2)).toBe(9));
+  test('base negativa com expoente ímpar', () => expect(power(-2, 3)).toBe(-8));
+  test('expoente fracionário', () => expect(power(9, 0.5)).toBeCloseTo(3));
+});
+
+describe('squareRoot', () => {
+  test('raiz de 16 = 4', () => expect(squareRoot(16)).toBe(4));
+  test('raiz de zero = 0', () => expect(squareRoot(0)).toBe(0));
+  test('raiz de decimal', () => expect(squareRoot(0.25)).toBeCloseTo(0.5));
+  test('raiz de número negativo lança erro', () => {
+    expect(() => squareRoot(-4)).toThrow('número negativo');
   });
 });
 
